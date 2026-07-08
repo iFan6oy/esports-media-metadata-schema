@@ -1,0 +1,11 @@
+{
+  "match_uid": "8231",
+  "competition": "Generic Pro League",
+  "scheduled": "2026-07-10T18:00:00Z",
+  "state": "in_progress",
+  "best_of": 5,
+  "competitors": [
+    { "team_id": "100", "team_name": "Team Nova", "short": "NVA", "score": 2 },
+    { "team_id": "200", "team_name": "Ashen Wolves", "short": "ASH", "score": 1 }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "$id": "https://example.com/schemas/match.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Match",
+  "description": "A single match or series between two or more teams. This is also the shape produced by the normalization adapters in normalize/ (CanonicalMatch).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "status", "startTime", "teams"],
+  "properties": {
+    "id": { "$ref": "https://example.com/schemas/common.schema.json#/definitions/id" },
+    "status": {
+      "type": "string",
+      "enum": ["scheduled", "live", "final", "postponed", "cancelled"],
+      "description": "Canonical lifecycle state. Upstream-specific status vocab gets mapped down to this set by the normalization adapter."
+    },
+    "startTime": { "$ref": "https://example.com/schemas/common.schema.json#/definitions/isoDateTime" },
+    "bestOf": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Max maps/games in the series, e.g. 3 or 5. Null when the format is a single map or unknown."
+    },
+    "teams": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/definitions/matchTeam" },
+      "description": "Participants and their running score. Score lives per-team here rather than in a separate top-level structure, since a score is only meaningful relative to a specific team."
+    },
+    "source": {
+      "description": "Provenance of this record, populated by normalization adapters. Null/omitted for hand-authored data that never went through an adapter.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["provider", "externalId"],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Adapter id that produced this record, e.g. \"provider-alpha\"."
+        },
+        "externalId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The raw id this match had in the upstream payload, before normalization."
+        }
+      }
+    }
+  },
+  "definitions": {
+    "matchTeam": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["teamId", "name", "abbreviation", "score"],
+      "properties": {
+        "teamId": { "$ref": "https://example.com/schemas/common.schema.json#/definitions/id" },
+        "name": { "type": "string", "minLength": 1 },
+        "abbreviation": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Maps/games/rounds won so far, in the unit implied by bestOf."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$id": "https://example.com/schemas/team.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Team",
+  "description": "An organization or roster that competes as a unit.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "abbreviation"],
+  "properties": {
+    "id": { "$ref": "https://example.com/schemas/common.schema.json#/definitions/id" },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Full display name, e.g. \"Team Nova\"."
+    },
+    "abbreviation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8,
+      "description": "Short tag used in tight UI space, e.g. \"NVA\"."
+    },
+    "region": {
+      "type": ["string", "null"],
+      "description": "Generic region label, e.g. \"NA\", \"EU\", \"APAC\". Optional and intentionally not an enum, since region sets differ by league."
+    }
+  }
+}

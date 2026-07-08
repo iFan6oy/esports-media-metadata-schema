@@ -1,0 +1,16 @@
+{
+  "description": "Documented common statType values for PropLine. This is a reference list, not an exhaustive enum: schema/common.schema.json only requires statType to match ^[a-z][a-z0-9_]*$, so producers can introduce new values without a schema change. Keep this file in sync with types/statType.ts; see the README section 'Keeping schema/ and types/ in sync'.",
+  "common": [
+    { "value": "kills", "description": "Eliminations credited to the player in the match/map." },
+    { "value": "assists", "description": "Kills the player contributed to without securing the finishing blow." },
+    { "value": "deaths", "description": "Times the player was eliminated." },
+    { "value": "headshots", "description": "Kills where the finishing blow was a headshot." },
+    { "value": "damage", "description": "Total damage dealt, in the source game's damage units." },
+    { "value": "maps_won", "description": "Maps/games won within the series (series-level stat)." },
+    { "value": "rounds_won", "description": "Rounds won within a map (map-level stat)." },
+    { "value": "first_bloods", "description": "First eliminations of a round credited to the player." },
+    { "value": "points", "description": "Generic scoring stat for point-based sports." },
+    { "value": "rebounds", "description": "Generic possession-recovery stat for ball sports." },
+    { "value": "goals", "description": "Generic scoring stat for goal-based sports." }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "fromProviderAlpha": {
+    "id": "provider-alpha:8231",
+    "status": "live",
+    "startTime": "2026-07-10T18:00:00.000Z",
+    "bestOf": 5,
+    "teams": [
+      { "teamId": "team_nova", "name": "Team Nova", "abbreviation": "NVA", "score": 2 },
+      { "teamId": "team_ashen_wolves", "name": "Ashen Wolves", "abbreviation": "ASH", "score": 1 }
+    ],
+    "source": { "provider": "provider-alpha", "externalId": "8231" }
+  },
+  "fromProviderBeta": {
+    "id": "provider-beta:90422",
+    "status": "live",
+    "startTime": "2026-07-10T18:00:00.000Z",
+    "bestOf": 5,
+    "teams": [
+      { "teamId": "team_nova", "name": "Team Nova", "abbreviation": "NVA", "score": 2 },
+      { "teamId": "team_ashen_wolves", "name": "Ashen Wolves", "abbreviation": "ASH", "score": 1 }
+    ],
+    "source": { "provider": "provider-beta", "externalId": "90422" }
+  }
+}

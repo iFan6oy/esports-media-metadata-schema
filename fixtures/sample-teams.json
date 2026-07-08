@@ -1,0 +1,4 @@
+[
+  { "id": "team_nova", "name": "Team Nova", "abbreviation": "NVA", "region": "NA" },
+  { "id": "team_ashen_wolves", "name": "Ashen Wolves", "abbreviation": "ASH", "region": "EU" }
+]

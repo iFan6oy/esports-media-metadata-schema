@@ -1,0 +1,33 @@
+{
+  "$id": "https://example.com/schemas/player.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Player",
+  "description": "A competitor who plays under a public handle, optionally rostered to a team.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "handle", "active"],
+  "properties": {
+    "id": { "$ref": "https://example.com/schemas/common.schema.json#/definitions/id" },
+    "handle": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Public-facing gamertag / in-game name, e.g. \"player_alpha\"."
+    },
+    "fullName": {
+      "type": ["string", "null"],
+      "description": "Real name, when public. Null/omitted when unknown or the player competes handle-only."
+    },
+    "teamId": {
+      "type": ["string", "null"],
+      "description": "References Team.id. Null when unrostered / a free agent."
+    },
+    "role": {
+      "type": ["string", "null"],
+      "description": "Generic in-game role label, e.g. \"duelist\", \"support\", \"igl\", \"flex\". Deliberately free text: role vocab is game-specific and belongs to the consuming app, not this schema."
+    },
+    "active": {
+      "type": "boolean",
+      "description": "Whether the player is currently active / competing, as opposed to retired or on hiatus."
+    }
+  }
+}

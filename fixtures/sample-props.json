@@ -1,0 +1,25 @@
+[
+  {
+    "id": "prop_1",
+    "playerId": "player_alpha",
+    "matchId": "provider-alpha:8231",
+    "statType": "kills",
+    "line": 4.5,
+    "overLabel": "Over",
+    "underLabel": "Under"
+  },
+  {
+    "id": "prop_2",
+    "playerId": "player_beta",
+    "matchId": "provider-alpha:8231",
+    "statType": "first_bloods",
+    "line": 1.5
+  },
+  {
+    "id": "prop_3",
+    "playerId": "player_alpha",
+    "matchId": "provider-beta:90422",
+    "statType": "maps_won",
+    "line": 2.5
+  }
+]

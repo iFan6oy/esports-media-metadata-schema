@@ -1,0 +1,25 @@
+[
+  {
+    "id": "player_alpha",
+    "handle": "player_alpha",
+    "fullName": null,
+    "teamId": "team_nova",
+    "role": "duelist",
+    "active": true
+  },
+  {
+    "id": "player_beta",
+    "handle": "player_beta",
+    "fullName": "Generic Placeholder Name",
+    "teamId": "team_ashen_wolves",
+    "role": "support",
+    "active": true
+  },
+  {
+    "id": "player_gamma",
+    "handle": "player_gamma",
+    "teamId": null,
+    "role": null,
+    "active": false
+  }
+]

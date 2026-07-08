@@ -1,0 +1,9 @@
+{
+  "id": 90422,
+  "event_name": "Generic Pro League - Week 6",
+  "start_time_unix": 1783706400,
+  "status_code": 2,
+  "format": "bo5",
+  "home_team": { "id": "nova", "display_name": "Team Nova", "tag": "NVA", "points": 2 },
+  "away_team": { "id": "ashen-wolves", "display_name": "Ashen Wolves", "tag": "ASH", "points": 1 }
+}

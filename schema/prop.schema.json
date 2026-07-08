@@ -1,0 +1,35 @@
+{
+  "$id": "https://example.com/schemas/prop.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PropLine",
+  "description": "A generic statistical over/under line for one player in one match. This is a modeling primitive, not tied to any sportsbook or provider: think of it as \"a projection number with a stat type,\" wherever that number comes from.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "playerId", "matchId", "statType", "line"],
+  "properties": {
+    "id": { "$ref": "https://example.com/schemas/common.schema.json#/definitions/id" },
+    "playerId": {
+      "allOf": [{ "$ref": "https://example.com/schemas/common.schema.json#/definitions/id" }],
+      "description": "References Player.id."
+    },
+    "matchId": {
+      "allOf": [{ "$ref": "https://example.com/schemas/common.schema.json#/definitions/id" }],
+      "description": "References Match.id."
+    },
+    "statType": { "$ref": "https://example.com/schemas/common.schema.json#/definitions/statType" },
+    "line": {
+      "type": "number",
+      "description": "The numeric threshold, e.g. 4.5."
+    },
+    "overLabel": {
+      "type": "string",
+      "default": "Over",
+      "description": "Display label for the over side. Annotation only: ajv will not fill this in unless the caller opts into useDefaults, see README."
+    },
+    "underLabel": {
+      "type": "string",
+      "default": "Under",
+      "description": "Display label for the under side. Same defaulting caveat as overLabel."
+    }
+  }
+}
